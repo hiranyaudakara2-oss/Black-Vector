@@ -16,18 +16,14 @@ This compiles the Vite + React + Three.js + Rapier WASM client into `dist/` and 
 
 ---
 
-## 2. Deploy to Netlify
+## 2. Deploy to Netlify, Vercel, or Cloudflare Pages
 
-1. Push this repository to GitHub, GitLab, or Bitbucket.
-2. In Netlify, choose **Add new site → Import an existing project**.
-3. Netlify reads `netlify.toml` automatically:
-   - **Build command:** `npm run build`
-   - **Publish directory:** `dist`
-   - **Functions directory:** `netlify/functions`
-   - **SPA fallback:** `/* -> /index.html (200)`
-4. Deploy the site.
+- **Netlify**: Push the repo and import it (or drag-and-drop the built `dist/` folder). `netlify.toml` sets `NODE_VERSION = "22"`, `command = "npm run build"`, `publish = "dist"`, and SPA fallback routing.
+- **Vercel**: Push the repo (including `src/missions/mission04/` and `src/missions/mission05/`) and import it. `vercel.json` configures the Vite build (`npm run build` -> `dist`) and SPA rewrites automatically.
+- **Cloudflare Pages / Render Static / GitHub Pages**: Set build command `npm run build` and output directory `dist`. `public/_redirects` handles SPA routing automatically.
+- **Node Preview / PaaS (`npm start`)**: Run `npm install && npm run build && npm start` to serve `dist/` on port `3000`.
 
-> Note: Guest mode works out of the box with **zero backend configuration** using IndexedDB (`black_vector_db`) with automatic `localStorage` fallback and migration from legacy `IRON VEIL` saves.
+> Note: Guest mode works out of the box on **any** host with **zero backend configuration** using IndexedDB (`black_vector_db`) with automatic `localStorage` fallback.
 
 ---
 

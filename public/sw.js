@@ -1,4 +1,4 @@
-const CACHE_NAME = 'black-vector-v1';
+const CACHE_NAME = 'black-vector-v2';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -29,10 +29,13 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
+  // Never intercept HTTP Range requests (keeps MP3 audio streaming reliable on Safari/iOS/CDNs)
+  if (req.headers.has('range')) return;
+
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Never cache Netlify API/function endpoints
+  // Never cache serverless API/function endpoints
   if (url.pathname.startsWith('/.netlify/') || url.pathname.startsWith('/api/')) {
     return;
   }
@@ -42,16 +45,23 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
+          if (res && res.ok) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
+          }
           return res;
         })
-        .catch(() => caches.match(req).then((cached) => cached || caches.match('/index.html')))
+        .catch(() =>
+          caches
+            .match(req)
+            .then((cached) => cached || caches.match('/index.html'))
+            .then((res) => res || Response.error())
+        )
     );
     return;
   }
 
-  // Cache-first for static assets (JS, CSS, images, WASM, audio)
+  // Cache-first for static assets (JS, CSS, images, WASM)
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;
@@ -63,7 +73,7 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => cached);
+        .catch(() => cached || Response.error());
     })
   );
 });

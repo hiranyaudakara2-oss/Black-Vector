@@ -64,8 +64,18 @@ type InitialRouteTarget =
   | { kind: 'mission'; missionId: number }
   | { kind: 'firingRange' };
 
+const APP_BASE = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+
+function stripAppBase(pathname: string): string {
+  if (APP_BASE && pathname.startsWith(APP_BASE)) {
+    const rest = pathname.slice(APP_BASE.length);
+    return rest.startsWith('/') ? rest : `/${rest}`;
+  }
+  return pathname;
+}
+
 function parseAppRoute(pathname: string): InitialRouteTarget {
-  const clean = pathname.replace(/\/+$/, '') || '/';
+  const clean = stripAppBase(pathname).replace(/\/+$/, '') || '/';
   if (clean === '/missions') return { kind: 'screen', screen: 'missionSelect' };
   if (clean === '/settings') return { kind: 'screen', screen: 'settings' };
   if (clean === '/how-to-play') return { kind: 'screen', screen: 'howToPlay' };
@@ -396,9 +406,15 @@ export default function App() {
   // Keep browser URL synced for main SPA menu routes & support Back/Forward navigation
   useEffect(() => {
     if (typeof window === 'undefined' || !routeAppliedRef.current) return;
-    const targetPath = getRoutePathForScreen(screen, activeMissionId);
-    if (targetPath && window.location.pathname !== targetPath) {
-      window.history.pushState({ screen }, '', targetPath);
+    const rawTarget = getRoutePathForScreen(screen, activeMissionId);
+    if (!rawTarget) return;
+    const targetPath = APP_BASE ? `${APP_BASE}${rawTarget}` : rawTarget;
+    if (window.location.pathname !== targetPath) {
+      try {
+        window.history.pushState({ screen }, '', targetPath);
+      } catch {
+        // Ignore history restrictions in sandboxed/file origins
+      }
     }
   }, [screen, activeMissionId]);
 
