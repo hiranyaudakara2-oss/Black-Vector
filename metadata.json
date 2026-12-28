@@ -1,0 +1,6 @@
+{
+  "name": "BLACK VECTOR",
+  "description": "A realistic 3D first-person tactical shooter campaign with 10 story-driven missions, intelligent enemy AI, Rapier 3D physics, and dynamic environments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
