@@ -64,7 +64,8 @@ type InitialRouteTarget =
   | { kind: 'mission'; missionId: number }
   | { kind: 'firingRange' };
 
-const APP_BASE = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+const IS_RELATIVE_BASE = import.meta.env.BASE_URL === './';
+const APP_BASE = IS_RELATIVE_BASE ? '' : (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
 
 function stripAppBase(pathname: string): string {
   if (APP_BASE && pathname.startsWith(APP_BASE)) {
@@ -75,6 +76,7 @@ function stripAppBase(pathname: string): string {
 }
 
 function parseAppRoute(pathname: string): InitialRouteTarget {
+  if (IS_RELATIVE_BASE) return { kind: 'screen', screen: 'menu' };
   const clean = stripAppBase(pathname).replace(/\/+$/, '') || '/';
   if (clean === '/missions') return { kind: 'screen', screen: 'missionSelect' };
   if (clean === '/settings') return { kind: 'screen', screen: 'settings' };
@@ -405,7 +407,7 @@ export default function App() {
 
   // Keep browser URL synced for main SPA menu routes & support Back/Forward navigation
   useEffect(() => {
-    if (typeof window === 'undefined' || !routeAppliedRef.current) return;
+    if (IS_RELATIVE_BASE || typeof window === 'undefined' || !routeAppliedRef.current) return;
     const rawTarget = getRoutePathForScreen(screen, activeMissionId);
     if (!rawTarget) return;
     const targetPath = APP_BASE ? `${APP_BASE}${rawTarget}` : rawTarget;

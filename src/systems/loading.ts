@@ -29,6 +29,9 @@ export interface MissionArtworkMeta {
  * High-fidelity generated artwork for priority missions, plus bespoke atmospheric
  * SVG/CSS themes for remaining missions so every mission has a distinct loading backdrop.
  */
+const BASE_PREFIX = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
+const img = (file: string) => `${BASE_PREFIX}src/assets/images/${file}`;
+
 export const MISSION_ARTWORK: Record<number, MissionArtworkMeta> = {
   [-1]: {
     missionId: -1,
@@ -40,7 +43,7 @@ export const MISSION_ARTWORK: Record<number, MissionArtworkMeta> = {
   },
   0: {
     missionId: 0,
-    imageUrl: '/src/assets/images/mission_01_jungle_1798457540851.jpg',
+    imageUrl: img('mission_01_jungle_1798457540851.jpg'),
     accentHex: '#8dc46a',
     bgGradient:
       'radial-gradient(ellipse 80% 60% at 65% 40%, rgba(84, 118, 76, 0.36) 0%, rgba(12, 18, 15, 0.95) 68%, #060809 100%)',
@@ -49,7 +52,7 @@ export const MISSION_ARTWORK: Record<number, MissionArtworkMeta> = {
   },
   1: {
     missionId: 1,
-    imageUrl: '/src/assets/images/mission_01_jungle_1798457540851.jpg',
+    imageUrl: img('mission_01_jungle_1798457540851.jpg'),
     accentHex: '#9ac972',
     bgGradient:
       'radial-gradient(ellipse 80% 58% at 60% 35%, rgba(82, 112, 72, 0.42) 0%, rgba(12, 17, 13, 0.96) 70%, #050706 100%)',
@@ -58,7 +61,7 @@ export const MISSION_ARTWORK: Record<number, MissionArtworkMeta> = {
   },
   2: {
     missionId: 2,
-    imageUrl: '/src/assets/images/mission_02_warehouse_1798457539369.jpg',
+    imageUrl: img('mission_02_warehouse_1798457539369.jpg'),
     accentHex: '#6fa8d6',
     bgGradient:
       'radial-gradient(ellipse 75% 58% at 55% 32%, rgba(36, 68, 98, 0.45) 0%, rgba(10, 14, 20, 0.96) 70%, #050709 100%)',
@@ -67,7 +70,7 @@ export const MISSION_ARTWORK: Record<number, MissionArtworkMeta> = {
   },
   3: {
     missionId: 3,
-    imageUrl: '/src/assets/images/mission_03_mountain_1798457541991.jpg',
+    imageUrl: img('mission_03_mountain_1798457541991.jpg'),
     accentHex: '#e2a442',
     bgGradient:
       'radial-gradient(ellipse 78% 55% at 52% 40%, rgba(122, 86, 52, 0.38) 0%, rgba(16, 20, 26, 0.96) 70%, #06080a 100%)',
@@ -76,7 +79,7 @@ export const MISSION_ARTWORK: Record<number, MissionArtworkMeta> = {
   },
   4: {
     missionId: 4,
-    imageUrl: '/src/assets/images/mission_04_desert_1798457541166.jpg',
+    imageUrl: img('mission_04_desert_1798457541166.jpg'),
     accentHex: '#e6a850',
     bgGradient:
       'radial-gradient(ellipse 80% 58% at 62% 38%, rgba(154, 108, 52, 0.45) 0%, rgba(28, 20, 12, 0.96) 70%, #0a0806 100%)',
@@ -93,7 +96,7 @@ export const MISSION_ARTWORK: Record<number, MissionArtworkMeta> = {
   },
   6: {
     missionId: 6,
-    imageUrl: '/src/assets/images/mission_06_snow_1798457541492.jpg',
+    imageUrl: img('mission_06_snow_1798457541492.jpg'),
     accentHex: '#8ec4e6',
     bgGradient:
       'radial-gradient(ellipse 82% 58% at 54% 34%, rgba(78, 114, 146, 0.42) 0%, rgba(12, 18, 24, 0.96) 70%, #06090c 100%)',
@@ -126,7 +129,7 @@ export const MISSION_ARTWORK: Record<number, MissionArtworkMeta> = {
   },
   10: {
     missionId: 10,
-    imageUrl: '/src/assets/images/mission_10_fortress_1798457542494.jpg',
+    imageUrl: img('mission_10_fortress_1798457542494.jpg'),
     accentHex: '#eb7d3c',
     bgGradient:
       'radial-gradient(ellipse 84% 60% at 58% 40%, rgba(168, 68, 32, 0.45) 0%, rgba(22, 12, 10, 0.96) 70%, #080504 100%)',

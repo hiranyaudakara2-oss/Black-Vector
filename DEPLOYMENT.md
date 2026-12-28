@@ -22,6 +22,7 @@ This compiles the Vite + React + Three.js + Rapier WASM client into `dist/` and 
 - **Vercel**: Push the repo (including `src/missions/mission04/` and `src/missions/mission05/`) and import it. `vercel.json` configures the Vite build (`npm run build` -> `dist`) and SPA rewrites automatically.
 - **Cloudflare Pages / Render Static / GitHub Pages**: Set build command `npm run build` and output directory `dist`. `public/_redirects` handles SPA routing automatically.
 - **Node Preview / PaaS (`npm start`)**: Run `npm install && npm run build && npm start` to serve `dist/` on port `3000`.
+- **itch.io (HTML5 Game Upload)**: Run `npm run build:itch`, zip the **contents** of `dist/` (so `index.html` sits at the root of the `.zip`), upload as **Kind of project: HTML**, check **"This file will be played in the browser"**, set viewport `1280x720`, and enable **"Fullscreen button"** and **"Mobile friendly"**.
 
 > Note: Guest mode works out of the box on **any** host with **zero backend configuration** using IndexedDB (`black_vector_db`) with automatic `localStorage` fallback.
 

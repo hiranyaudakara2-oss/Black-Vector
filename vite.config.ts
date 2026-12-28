@@ -8,11 +8,22 @@ import { defineConfig } from 'vite';
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig(() => {
+  const base = process.env.VITE_BASE_PATH || '/';
   return {
-    base: process.env.VITE_BASE_PATH || '/',
+    base,
     plugins: [
       react(),
       tailwindcss(),
+      {
+        name: 'relative-html-head-assets',
+        transformIndexHtml(html: string): string {
+          if (base !== './') return html;
+          return html
+            .replace('href="/manifest.json"', 'href="./manifest.json"')
+            .replace('href="/icon.svg"', 'href="./icon.svg"')
+            .replace('href="/apple-touch-icon.png"', 'href="./apple-touch-icon.png"');
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.

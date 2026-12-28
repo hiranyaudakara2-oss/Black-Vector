@@ -1,6 +1,7 @@
 import { BiomeType, GameSettings, WeaponId } from '../systems/types';
 
-export const APPROVED_BG_MUSIC_URL = '/assets/aistudio/Hardened_Perimeter_152ce243.mp3';
+const BASE_PREFIX = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
+export const APPROVED_BG_MUSIC_URL = `${BASE_PREFIX}assets/aistudio/Hardened_Perimeter_152ce243.mp3`;
 
 export type ApprovedMusicStatus = 'idle' | 'loading' | 'playing' | 'missing' | 'blocked';
 
