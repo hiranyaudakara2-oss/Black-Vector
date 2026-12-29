@@ -317,7 +317,7 @@ export const MAP_DATA: MissionMapData = {
       "pos": [
         -5,
         0,
-        21
+        23
       ]
     },
     {

@@ -308,9 +308,9 @@ export const MAP_DATA: MissionMapData = {
     {
       "type": "armor",
       "pos": [
-        12,
+        11,
         0,
-        -8
+        -10
       ]
     },
     {

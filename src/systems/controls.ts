@@ -74,7 +74,7 @@ export const CONTROL_META: Record<ControlAction, ControlMeta> = {
   reload: { action: 'reload', label: 'Reload Weapon', shortDesc: 'Swap magazine', group: 'Combat' },
   grenade: { action: 'grenade', label: 'Throw Grenade', shortDesc: 'Hold to aim arc, release to throw', group: 'Combat' },
   heal: { action: 'heal', label: 'Use Medical Kit', shortDesc: 'Apply medkit to restore health', group: 'Combat' },
-  inspect: { action: 'inspect', label: 'Inspect Weapon', shortDesc: 'Check active firearm', group: 'Combat' },
+  inspect: { action: 'inspect', label: 'Inspect Weapon / Gear', shortDesc: 'Interactive 3D view of weapons & loadout items', group: 'Combat' },
   interact: { action: 'interact', label: 'Interact', shortDesc: 'Open doors, activate switches & collect', group: 'Interaction' },
   pickup: { action: 'pickup', label: 'Pick Up Items', shortDesc: 'Quick-collect nearby gear & intel', group: 'Interaction' },
   radar: { action: 'radar', label: 'Radar Scan', shortDesc: 'Pulse minimap to reveal hostiles', group: 'Interaction' },

@@ -433,6 +433,20 @@ export interface MinimapSnapshot {
   deployment?: { x: number; z: number; reached: boolean };
 }
 
+export type InspectItemKind = 'weapon' | 'grenade' | 'medkit' | 'gadget';
+
+export interface InspectSnapshot {
+  active: boolean;
+  interactive: boolean;
+  itemKind: InspectItemKind;
+  itemName: string;
+  itemCode: string;
+  itemCategory: string;
+  attachments: string[];
+  stats: { label: string; value: string }[];
+  zoom: number;
+}
+
 export interface HudSnapshot {
   missionId: number;
   missionTitle: string;
@@ -459,6 +473,7 @@ export interface HudSnapshot {
   healProgress: number; // 0..1
   healLabel: string | null;
   inspecting: boolean;
+  inspectState?: InspectSnapshot | null;
   reloading: boolean;
   reloadProgress: number;
   ads: boolean;
