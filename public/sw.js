@@ -35,11 +35,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Never cache serverless API/function endpoints
-  if (url.pathname.startsWith('/.netlify/') || url.pathname.startsWith('/api/')) {
-    return;
-  }
-
   // Network-first for HTML navigation so deployments update promptly
   if (req.mode === 'navigate' || req.headers.get('accept')?.includes('text/html')) {
     event.respondWith(
